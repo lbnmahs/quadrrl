@@ -85,10 +85,11 @@ Thank you for your interest in contributing to Quadrrl! This document provides g
 If you use Quadrrl in academic work, please cite:
 
 ```bibtex
-@software{quadrrl2024,
-  title={Quadrrl: The Benchmarking Suite for Quadruped Robot Reinforcement Learning},
-  author={Mahihu, Laban Njoroge},
-  year={2024},
+@misc{mahihu2026quadrrl,
+  title={QUADRRL: Rethinking Cross-Morphology Benchmarking for Reinforcement-Learned Quadruped Locomotion},
+  author={Mahihu, Laban and Helal, Manal},
+  year={2026},
+  note={Submitted to Artificial Intelligence, Robotics, and Control (AIRC 2027)},
   url={https://github.com/lbnmahs/quadrrl}
 }
 ```

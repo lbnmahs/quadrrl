@@ -87,10 +87,11 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 If you use Quadrrl in your research, please cite:
 
 ```bibtex
-@software{quadrrl2026,
-  title={QUADRRL: Benchmarking Quadruped Locomotion Across Morphologies, Terrains, and Workflows Using GPU-Accelerated Simulation},
-  author={Laban Njoroge and Manal Helal},
+@misc{mahihu2026quadrrl,
+  title={QUADRRL: Rethinking Cross-Morphology Benchmarking for Reinforcement-Learned Quadruped Locomotion},
+  author={Mahihu, Laban and Helal, Manal},
   year={2026},
+  note={Submitted to Artificial Intelligence, Robotics, and Control (AIRC 2027)},
   url={https://github.com/lbnmahs/quadrrl}
 }
 ```
