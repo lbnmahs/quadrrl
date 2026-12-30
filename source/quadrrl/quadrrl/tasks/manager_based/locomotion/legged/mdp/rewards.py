@@ -16,9 +16,10 @@ from typing import TYPE_CHECKING
 import torch
 
 from isaaclab.envs import mdp
-from isaaclab.managers import SceneEntityCfg
+from isaaclab.managers import ManagerTermBase, RewardTermCfg, SceneEntityCfg
 from isaaclab.sensors import ContactSensor
 from isaaclab.utils.math import quat_apply_inverse, yaw_quat
+from isaaclab.utils.string import resolve_matching_names_values
 
 if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedRLEnv
@@ -117,3 +118,30 @@ def stand_still_joint_deviation_l1(
     command = env.command_manager.get_command(command_name)
     # Penalize motion when command is nearly zero.
     return mdp.joint_deviation_l1(env, asset_cfg) * (torch.norm(command[:, :2], dim=1) < command_threshold)
+
+
+class joint_torques_l2_effort_scaled(ManagerTermBase):
+    """Joint torque L2 penalty with each joint scaled by a squared effort-limit ratio.
+
+    Computes ``sum_j (ratio_j * tau_j)^2`` with the same applied torque used by ``joint_torques_l2``.
+    ``effort_ratio`` maps joint-name expressions to ``L_reference / L_robot``. Every joint must match
+    exactly one expression. With all ratios equal to one the term equals ``joint_torques_l2``.
+    """
+
+    def __init__(self, cfg: RewardTermCfg, env: ManagerBasedRLEnv):
+        super().__init__(cfg, env)
+        asset_cfg = cfg.params.get("asset_cfg", SceneEntityCfg("robot"))
+        self._asset = env.scene[asset_cfg.name]
+        ids, _, values = resolve_matching_names_values(cfg.params["effort_ratio"], self._asset.joint_names)
+        if sorted(ids) != list(range(self._asset.num_joints)):
+            raise ValueError(f"effort_ratio must cover every joint once: {self._asset.joint_names}")
+        self.coefficients = torch.zeros(self._asset.num_joints, device=env.device)
+        self.coefficients[ids] = torch.tensor(values, device=env.device) ** 2
+
+    def __call__(
+        self,
+        env: ManagerBasedRLEnv,
+        effort_ratio: dict[str, float],
+        asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+    ) -> torch.Tensor:
+        return torch.sum(self.coefficients * torch.square(self._asset.data.applied_torque), dim=1)

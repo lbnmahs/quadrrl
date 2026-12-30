@@ -1,0 +1,323 @@
+{
+ "version": 2,
+ "num_envs": 4096,
+ "max_iterations": 1500,
+ "final_iteration": 1499,
+ "runs": [
+  {
+   "run_id": "b2_flat_seed42",
+   "condition": "b2_flat",
+   "task": "Quadrrl-Velocity-Flat-Unitree-B2-v0",
+   "experiment": "unitree_b2_flat",
+   "seed": 42
+  },
+  {
+   "run_id": "b2_flat_effort_scaled_seed42",
+   "condition": "b2_flat_effort_scaled",
+   "task": "Quadrrl-Velocity-Flat-Unitree-B2-EffortScaled-v0",
+   "experiment": "unitree_b2_flat_effort_scaled",
+   "seed": 42
+  },
+  {
+   "run_id": "b2_flat_seed0",
+   "condition": "b2_flat",
+   "task": "Quadrrl-Velocity-Flat-Unitree-B2-v0",
+   "experiment": "unitree_b2_flat",
+   "seed": 0
+  },
+  {
+   "run_id": "b2_flat_effort_scaled_seed0",
+   "condition": "b2_flat_effort_scaled",
+   "task": "Quadrrl-Velocity-Flat-Unitree-B2-EffortScaled-v0",
+   "experiment": "unitree_b2_flat_effort_scaled",
+   "seed": 0
+  },
+  {
+   "run_id": "b2_flat_seed1",
+   "condition": "b2_flat",
+   "task": "Quadrrl-Velocity-Flat-Unitree-B2-v0",
+   "experiment": "unitree_b2_flat",
+   "seed": 1
+  },
+  {
+   "run_id": "b2_flat_effort_scaled_seed1",
+   "condition": "b2_flat_effort_scaled",
+   "task": "Quadrrl-Velocity-Flat-Unitree-B2-EffortScaled-v0",
+   "experiment": "unitree_b2_flat_effort_scaled",
+   "seed": 1
+  },
+  {
+   "run_id": "b2_flat_seed2",
+   "condition": "b2_flat",
+   "task": "Quadrrl-Velocity-Flat-Unitree-B2-v0",
+   "experiment": "unitree_b2_flat",
+   "seed": 2
+  },
+  {
+   "run_id": "b2_flat_effort_scaled_seed2",
+   "condition": "b2_flat_effort_scaled",
+   "task": "Quadrrl-Velocity-Flat-Unitree-B2-EffortScaled-v0",
+   "experiment": "unitree_b2_flat_effort_scaled",
+   "seed": 2
+  },
+  {
+   "run_id": "b2_flat_seed3",
+   "condition": "b2_flat",
+   "task": "Quadrrl-Velocity-Flat-Unitree-B2-v0",
+   "experiment": "unitree_b2_flat",
+   "seed": 3
+  },
+  {
+   "run_id": "b2_flat_effort_scaled_seed3",
+   "condition": "b2_flat_effort_scaled",
+   "task": "Quadrrl-Velocity-Flat-Unitree-B2-EffortScaled-v0",
+   "experiment": "unitree_b2_flat_effort_scaled",
+   "seed": 3
+  },
+  {
+   "run_id": "anymal_c_flat_direct_seed42",
+   "condition": "anymal_c_flat_direct",
+   "task": "Quadrrl-Velocity-Flat-Anymal-C-Direct-v0",
+   "experiment": "anymal_c_flat_direct",
+   "seed": 42
+  },
+  {
+   "run_id": "anymal_c_flat_direct_seed0",
+   "condition": "anymal_c_flat_direct",
+   "task": "Quadrrl-Velocity-Flat-Anymal-C-Direct-v0",
+   "experiment": "anymal_c_flat_direct",
+   "seed": 0
+  },
+  {
+   "run_id": "anymal_c_flat_direct_seed1",
+   "condition": "anymal_c_flat_direct",
+   "task": "Quadrrl-Velocity-Flat-Anymal-C-Direct-v0",
+   "experiment": "anymal_c_flat_direct",
+   "seed": 1
+  },
+  {
+   "run_id": "anymal_d_flat_seed42",
+   "condition": "anymal_d_flat",
+   "task": "Quadrrl-Velocity-Flat-Anymal-D-v0",
+   "experiment": "anymal_d_flat",
+   "seed": 42
+  },
+  {
+   "run_id": "anymal_d_flat_seed0",
+   "condition": "anymal_d_flat",
+   "task": "Quadrrl-Velocity-Flat-Anymal-D-v0",
+   "experiment": "anymal_d_flat",
+   "seed": 0
+  },
+  {
+   "run_id": "anymal_d_flat_seed1",
+   "condition": "anymal_d_flat",
+   "task": "Quadrrl-Velocity-Flat-Anymal-D-v0",
+   "experiment": "anymal_d_flat",
+   "seed": 1
+  },
+  {
+   "run_id": "go2_flat_seed42",
+   "condition": "go2_flat",
+   "task": "Quadrrl-Velocity-Flat-Unitree-Go2-v0",
+   "experiment": "unitree_go2_flat",
+   "seed": 42
+  },
+  {
+   "run_id": "go2_flat_seed0",
+   "condition": "go2_flat",
+   "task": "Quadrrl-Velocity-Flat-Unitree-Go2-v0",
+   "experiment": "unitree_go2_flat",
+   "seed": 0
+  },
+  {
+   "run_id": "go2_flat_seed1",
+   "condition": "go2_flat",
+   "task": "Quadrrl-Velocity-Flat-Unitree-Go2-v0",
+   "experiment": "unitree_go2_flat",
+   "seed": 1
+  },
+  {
+   "run_id": "anymal_c_rough_direct_seed42",
+   "condition": "anymal_c_rough_direct",
+   "task": "Quadrrl-Velocity-Rough-Anymal-C-Direct-v0",
+   "experiment": "anymal_c_rough_direct",
+   "seed": 42
+  },
+  {
+   "run_id": "anymal_c_rough_direct_seed0",
+   "condition": "anymal_c_rough_direct",
+   "task": "Quadrrl-Velocity-Rough-Anymal-C-Direct-v0",
+   "experiment": "anymal_c_rough_direct",
+   "seed": 0
+  },
+  {
+   "run_id": "anymal_c_rough_direct_seed1",
+   "condition": "anymal_c_rough_direct",
+   "task": "Quadrrl-Velocity-Rough-Anymal-C-Direct-v0",
+   "experiment": "anymal_c_rough_direct",
+   "seed": 1
+  },
+  {
+   "run_id": "anymal_d_rough_seed42",
+   "condition": "anymal_d_rough",
+   "task": "Quadrrl-Velocity-Rough-Anymal-D-v0",
+   "experiment": "anymal_d_rough",
+   "seed": 42
+  },
+  {
+   "run_id": "anymal_d_rough_seed0",
+   "condition": "anymal_d_rough",
+   "task": "Quadrrl-Velocity-Rough-Anymal-D-v0",
+   "experiment": "anymal_d_rough",
+   "seed": 0
+  },
+  {
+   "run_id": "anymal_d_rough_seed1",
+   "condition": "anymal_d_rough",
+   "task": "Quadrrl-Velocity-Rough-Anymal-D-v0",
+   "experiment": "anymal_d_rough",
+   "seed": 1
+  },
+  {
+   "run_id": "go2_rough_seed42",
+   "condition": "go2_rough",
+   "task": "Quadrrl-Velocity-Rough-Unitree-Go2-v0",
+   "experiment": "unitree_go2_rough",
+   "seed": 42
+  },
+  {
+   "run_id": "go2_rough_seed0",
+   "condition": "go2_rough",
+   "task": "Quadrrl-Velocity-Rough-Unitree-Go2-v0",
+   "experiment": "unitree_go2_rough",
+   "seed": 0
+  },
+  {
+   "run_id": "go2_rough_seed1",
+   "condition": "go2_rough",
+   "task": "Quadrrl-Velocity-Rough-Unitree-Go2-v0",
+   "experiment": "unitree_go2_rough",
+   "seed": 1
+  },
+  {
+   "run_id": "b2_rough_seed42",
+   "condition": "b2_rough",
+   "task": "Quadrrl-Velocity-Rough-Unitree-B2-v0",
+   "experiment": "unitree_b2_rough",
+   "seed": 42
+  },
+  {
+   "run_id": "b2_rough_seed0",
+   "condition": "b2_rough",
+   "task": "Quadrrl-Velocity-Rough-Unitree-B2-v0",
+   "experiment": "unitree_b2_rough",
+   "seed": 0
+  },
+  {
+   "run_id": "b2_rough_seed1",
+   "condition": "b2_rough",
+   "task": "Quadrrl-Velocity-Rough-Unitree-B2-v0",
+   "experiment": "unitree_b2_rough",
+   "seed": 1
+  },
+  {
+   "run_id": "anymal_c_flat_direct_seed2",
+   "condition": "anymal_c_flat_direct",
+   "task": "Quadrrl-Velocity-Flat-Anymal-C-Direct-v0",
+   "experiment": "anymal_c_flat_direct",
+   "seed": 2
+  },
+  {
+   "run_id": "anymal_c_flat_direct_seed3",
+   "condition": "anymal_c_flat_direct",
+   "task": "Quadrrl-Velocity-Flat-Anymal-C-Direct-v0",
+   "experiment": "anymal_c_flat_direct",
+   "seed": 3
+  },
+  {
+   "run_id": "anymal_d_flat_seed2",
+   "condition": "anymal_d_flat",
+   "task": "Quadrrl-Velocity-Flat-Anymal-D-v0",
+   "experiment": "anymal_d_flat",
+   "seed": 2
+  },
+  {
+   "run_id": "anymal_d_flat_seed3",
+   "condition": "anymal_d_flat",
+   "task": "Quadrrl-Velocity-Flat-Anymal-D-v0",
+   "experiment": "anymal_d_flat",
+   "seed": 3
+  },
+  {
+   "run_id": "go2_flat_seed2",
+   "condition": "go2_flat",
+   "task": "Quadrrl-Velocity-Flat-Unitree-Go2-v0",
+   "experiment": "unitree_go2_flat",
+   "seed": 2
+  },
+  {
+   "run_id": "go2_flat_seed3",
+   "condition": "go2_flat",
+   "task": "Quadrrl-Velocity-Flat-Unitree-Go2-v0",
+   "experiment": "unitree_go2_flat",
+   "seed": 3
+  },
+  {
+   "run_id": "anymal_c_rough_direct_seed2",
+   "condition": "anymal_c_rough_direct",
+   "task": "Quadrrl-Velocity-Rough-Anymal-C-Direct-v0",
+   "experiment": "anymal_c_rough_direct",
+   "seed": 2
+  },
+  {
+   "run_id": "anymal_c_rough_direct_seed3",
+   "condition": "anymal_c_rough_direct",
+   "task": "Quadrrl-Velocity-Rough-Anymal-C-Direct-v0",
+   "experiment": "anymal_c_rough_direct",
+   "seed": 3
+  },
+  {
+   "run_id": "anymal_d_rough_seed2",
+   "condition": "anymal_d_rough",
+   "task": "Quadrrl-Velocity-Rough-Anymal-D-v0",
+   "experiment": "anymal_d_rough",
+   "seed": 2
+  },
+  {
+   "run_id": "anymal_d_rough_seed3",
+   "condition": "anymal_d_rough",
+   "task": "Quadrrl-Velocity-Rough-Anymal-D-v0",
+   "experiment": "anymal_d_rough",
+   "seed": 3
+  },
+  {
+   "run_id": "go2_rough_seed2",
+   "condition": "go2_rough",
+   "task": "Quadrrl-Velocity-Rough-Unitree-Go2-v0",
+   "experiment": "unitree_go2_rough",
+   "seed": 2
+  },
+  {
+   "run_id": "go2_rough_seed3",
+   "condition": "go2_rough",
+   "task": "Quadrrl-Velocity-Rough-Unitree-Go2-v0",
+   "experiment": "unitree_go2_rough",
+   "seed": 3
+  },
+  {
+   "run_id": "b2_rough_seed2",
+   "condition": "b2_rough",
+   "task": "Quadrrl-Velocity-Rough-Unitree-B2-v0",
+   "experiment": "unitree_b2_rough",
+   "seed": 2
+  },
+  {
+   "run_id": "b2_rough_seed3",
+   "condition": "b2_rough",
+   "task": "Quadrrl-Velocity-Rough-Unitree-B2-v0",
+   "experiment": "unitree_b2_rough",
+   "seed": 3
+  }
+ ]
+}
