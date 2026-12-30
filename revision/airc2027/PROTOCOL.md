@@ -55,4 +55,13 @@ hours for 31 runs; evaluation about 0.5 to 2 minutes per policy. The five-pair d
 - Failed runs resume once from the last checkpoint and are flagged. Terrain-curriculum state is not restored.
 
 ## Amendments
-None.
+**Amendment 1, 30 December 2026.** Written after the first 31 runs were analysed and before any run below started.
+- Seeds 2 and 3 are added to the seven grid conditions that lack them (14 runs, 45 policies in total), so every
+  grid condition has the five seeds already used for the B2 pairs. Reason: reviewers asked for stronger
+  uncertainty analysis.
+- The number of seeds is fixed at five. All 14 runs are reported whatever they show, and none is replaced
+  because of its result.
+- Grid tables report mean +/- sample SD over n = 5, for training metrics as well as evaluation metrics. Seeds 42,
+  0 and 1 reproduce the August 2026 values, so the five-seed table extends the three-seed one.
+- Unchanged: training code (the `airc-revision` worktree), configurations, evaluation bank, metrics, checkpoint
+  rule and the B2 paired analysis.

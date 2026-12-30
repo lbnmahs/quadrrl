@@ -45,7 +45,9 @@ def manifest():
     c = {x[0]: x for x in CONDITIONS}
     order = [(arm, s) for s in (42, 0, 1, 2, 3) for arm in ("b2_flat", "b2_flat_effort_scaled")]
     order += [(x[0], s) for x in CONDITIONS[2:] for s in (42, 0, 1)]
-    return dict(version=1, num_envs=4096, max_iterations=1500, final_iteration=1499,
+    # Amendment 1: seeds 2 and 3 for the grid conditions that lack them, short runs first
+    order += [(x[0], s) for x in CONDITIONS[2:] for s in (2, 3)]
+    return dict(version=2, num_envs=4096, max_iterations=1500, final_iteration=1499,
                 runs=[dict(run_id=f"{k}_seed{s}", condition=k, task=c[k][1], experiment=c[k][2], seed=s)
                       for k, s in order])
 
