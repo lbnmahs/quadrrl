@@ -17,9 +17,7 @@ keywords:
   - robotics
   - benchmark
   - locomotion
-  - navigation
-  - multi-agent-reinforcement-learning
-abstract: "Quadrrl builds on NVIDIA Isaac Lab to research and prototype deep reinforcement learning for quadruped robots. It includes locomotion and navigation tasks across flat and rough terrains, covering velocity tracking, goal-directed navigation, and multi-agent coordination. The framework provides unified training suites for ANYmal-C, ANYmal-D, Spot, and Unitree Go2 robots, with ready-to-run configurations for multiple RL frameworks including RSL-RL, RL Games, SKRL, and HARL."
+abstract: "Quadrrl builds on NVIDIA Isaac Lab to research and prototype deep reinforcement learning for quadruped robots. It includes velocity-tracking locomotion tasks for legged and wheeled-legged quadrupeds on flat and rough terrain, with training scripts for RSL-RL, RL Games and SKRL and an experimental HARL layer."
 preferred-citation:
   type: conference-paper
   title: "QUADRRL: Rethinking Cross-Morphology Benchmarking for Reinforcement-Learned Quadruped Locomotion"

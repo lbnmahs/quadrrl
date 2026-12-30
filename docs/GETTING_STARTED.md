@@ -30,7 +30,7 @@ python scripts/reinforcement_learning/rsl_rl/train.py \
 **Evaluate a Policy**
 ```bash
 python scripts/reinforcement_learning/rsl_rl/play.py \
-    --task=Quadrrl-Velocity-Flat-Anymal-C-Play-v0 \
+    --task=Quadrrl-Velocity-Flat-Anymal-C-v0 \
     --checkpoint=/path/to/checkpoint.pth
 ```
 
@@ -46,14 +46,8 @@ python scripts/demos/il_go2_rough.py
 
 **Training**
 ```bash
-# Single-agent
 python scripts/reinforcement_learning/<RL_LIBRARY>/train.py \
     --task=<TASK_NAME> --num_envs=4096 --seed=42
-
-# Multi-agent (HARL)
-python scripts/reinforcement_learning/harl/train.py \
-    --task=Quadrrl-MARL-Direct-Anymal-C-v0 \
-    --num_envs=4096 --algorithm=happo --headless
 ```
 
 **Analysis**

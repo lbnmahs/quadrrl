@@ -129,7 +129,7 @@ python scripts/analysis/run_legged_vs_wheeled_analysis.py
 
 Multi-seed campaign scripts under `scripts/experiments/`:
 
-- `run_table1_seeds.sh` — Table I (8-condition) campaign
+- `run_table1_seeds.sh` — Table I (8-condition) campaign on the current code. For the AIRC 2027 paper use [`revision/airc2027/`](../revision/airc2027/README.md)
 - `run_legged_vs_wheeled_seeds.sh` — native LVW morphology pairs
 - `run_fair_morph_v2_seeds.sh` — Fair-Morph-v2 matched re-run (`*-Fair-v0`)
 
@@ -228,12 +228,12 @@ Each RL framework has its own `play.py` script for evaluation:
 ```bash
 # Linux
 python scripts/reinforcement_learning/<FRAMEWORK>/play.py \
-    --task=<TASK_NAME>-Play \
+    --task=<TASK_NAME> \
     --checkpoint=/path/to/checkpoint.pth
 
 # Windows
 isaaclab.bat -p scripts/reinforcement_learning/<FRAMEWORK>/play.py ^
-    --task=<TASK_NAME>-Play ^
+    --task=<TASK_NAME> ^
     --checkpoint=C:\path\to\checkpoint.pth
 ```
 
