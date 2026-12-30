@@ -1,0 +1,12 @@
+condition,attempts,gpu_h
+b2_flat,5.0,1.881722222222222
+b2_flat_effort_scaled,5.0,1.8168055555555556
+anymal_c_flat_direct,3.0,0.8895277777777777
+anymal_d_flat,3.0,1.0443888888888888
+go2_flat,3.0,1.032138888888889
+anymal_c_rough_direct,3.0,4.92675
+anymal_d_rough,3.0,5.340722222222222
+go2_rough,9.0,10.784166666666668
+b2_rough,9.0,9.900777777777778
+TRAINING TOTAL,43.0,37.617
+EVALUATION (excl. start-up),31.0,0.15608333333333332
