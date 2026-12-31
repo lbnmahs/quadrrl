@@ -24,22 +24,13 @@ Environments use the Isaac Lab-style `locomotion/legged/velocity_env_cfg` base a
 **Wheeled-legged (velocity only):**  
 Environments use the `locomotion/wheeled/velocity_env_cfg` base and are registered under `locomotion/wheeled/config/`. Examples: `Quadrrl-Velocity-Flat-Unitree-Go2W-v0`, `Quadrrl-Velocity-Rough-Unitree-Go2W-v0`, and similarly for Unitree B2W, Zsibot ZSL1W, and DeepRobotics M20. Use the same training/eval commands with the corresponding task name.
 
-### Single-Agent Navigation Tasks
-
-- `Quadrrl-Navigation-Flat-Anymal-C-v0`
-- `Quadrrl-Navigation-Rough-Anymal-C-v0`
-
-### Multi-Agent Tasks
-
-- `Quadrrl-MARL-Direct-Anymal-C-v0` - Cooperative bar-carrying (HARL)
-
-> **Note:** HARL remains supported for multi-agent RL algorithms. The previous Spot-MARL integration has been removed. MARL tasks are still being tuned. Use `scripts/list_envs.py` to see all available environments.
+Use `scripts/list_envs.py` to see every registered environment.
 
 ## Single-Agent Reinforcement Learning
 
 ### Training
 
-Replace `<RL_LIBRARY>` with `rl_games`, `rsl_rl`, `skrl`, or `harl`.
+Replace `<RL_LIBRARY>` with `rl_games`, `rsl_rl` or `skrl`.
 
 ```bash
 # Linux
@@ -79,44 +70,11 @@ python scripts/demos/il_go2_rough.py
 
 **Tip:** Use `isaaclab.sh -p` (Linux) or `isaaclab.bat -p` (Windows) if Isaac Lab is not in your Python PATH.
 
-## Multi-Agent Reinforcement Learning
+## Multi-Agent Reinforcement Learning (experimental)
 
-Quadrrl currently includes one MARL task type:
-1. **Direct MARL**: Cooperative bar-carrying task with two ANYmal-C robots
+The HARL algorithms and training scripts are included in `scripts/reinforcement_learning/harl/` for future multi-agent work. No multi-agent task is registered in this release, and no multi-agent result is claimed.
 
-**Note:** MARL tasks are not fully fine-tuned and are still being worked on.
-
-### Setup HARL
-
-HARL is included as a submodule in `scripts/reinforcement_learning/harl/HARL/` and has been customized for Isaac Lab integration.
-
-**HARL Supported Algorithms:** `happo` (default), `hatrpo`, `haa2c`, `mappo`, `maddpg`, `matd3`, `hasac`, `hatd3`, `had3qn`, `haddpg`
-
-### Multi-Agent Task Details
-
-**Quadrrl-MARL-Direct-Anymal-C-v0** (Direct MARL):
-- **Agents**: Two ANYmal-C robots
-- **Objective**: Cooperatively carry a bar to randomly sampled target locations
-- **Framework**: HARL only
-
-### Training Multi-Agent Policies
-
-**ANYmal-C Bar Carrying Task:**
-```bash
-python scripts/reinforcement_learning/harl/train.py \
-    --task=Quadrrl-MARL-Direct-Anymal-C-v0 \
-    --num_envs=4096 --algorithm=happo --headless
-```
-
-### Evaluating Multi-Agent Policies
-
-**ANYmal-C Bar Carrying:**
-```bash
-python scripts/reinforcement_learning/harl/play.py \
-    --task=Quadrrl-MARL-Direct-Anymal-C-v0 \
-    --num_envs=5 --dir=/path/to/logs/harl/anymal_c_marl/EXPERIMENT_NAME
-```
-
+**Included algorithms:** `happo`, `hatrpo`, `haa2c`, `mappo`, `maddpg`, `matd3`, `hasac`, `hatd3`, `had3qn`, `haddpg`
 
 ## Training Tips
 

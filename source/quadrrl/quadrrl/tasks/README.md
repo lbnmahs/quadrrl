@@ -10,7 +10,6 @@ Direct RL tasks where the policy directly controls robot joints without hierarch
 
 **Available Direct Tasks:**
 - `anymal_c/` - Direct ANYmal-C locomotion (flat and rough terrain)
-- `anymal_c_marl/` - Direct multi-agent ANYmal-C bar-carrying
 
 **Structure:**
 ```
@@ -31,25 +30,21 @@ Manager-based tasks use hierarchical control with a manager (high-level) and low
 **Available Manager-Based Tasks:**
 - `locomotion/legged/` - Legged velocity tracking tasks
 - `locomotion/wheeled/` - Wheeled-legged velocity tracking tasks
-- `navigation/` - Goal-directed navigation tasks
 
 **Structure:**
 ```
 manager_based/
-├── locomotion/
-│   ├── legged/
-│   │   ├── velocity_env_cfg.py        # Legged base config (Isaac Lab style)
-│   │   ├── config/                    # Legged robot configs
-│   │   │   ├── anymal_d/, unitree_go2/, spot/, unitree_b2/, deeprobotics_lite3/, zsibot_zsl1/
-│   │   └── mdp/                       # Legged MDP components
-│   └── wheeled/
-│       ├── velocity_env_cfg.py        # Wheeled-legged base config (robot_lab style)
-│       ├── config/                    # Wheeled robot configs
-│       │   ├── unitree_go2w/, unitree_b2w/, zsibot_zsl1w/, deeprobotics_m20/
-│       └── mdp/                       # Wheeled MDP extensions
-└── navigation/
-    └── config/
-        └── anymal_c/
+└── locomotion/
+    ├── legged/
+    │   ├── velocity_env_cfg.py        # Legged base config (Isaac Lab style)
+    │   ├── config/                    # Legged robot configs
+    │   │   ├── anymal_d/, unitree_go2/, spot/, unitree_b2/, deeprobotics_lite3/, zsibot_zsl1/
+    │   └── mdp/                       # Legged MDP components
+    └── wheeled/
+        ├── velocity_env_cfg.py        # Wheeled-legged base config (robot_lab style)
+        ├── config/                    # Wheeled robot configs
+        │   ├── unitree_go2w/, unitree_b2w/, zsibot_zsl1w/, deeprobotics_m20/
+        └── mdp/                       # Wheeled MDP extensions
 ```
 
 ## Task Components
@@ -100,23 +95,6 @@ Locomotion tasks focus on velocity tracking and basic movement:
 
 **Quadruped (legged) robots:** ANYmal-C, ANYmal-D, Unitree Go2, Spot, B2, Lite3, ZSL1 (manager-based; ANYmal-C also has direct).  
 **Wheeled-legged robots:** Unitree Go2W, Unitree B2W, Zsibot ZSL1W, DeepRobotics M20 (manager-based velocity only).  
-Spot also has a multi-agent (MARL) velocity task with 4 leg agents.
-
-### Navigation Tasks
-
-Navigation tasks involve goal-directed movement:
-- **Manager-Based Navigation**: Hierarchical control with goal positions
-
-**Available Robots:**
-- ANYmal-C (manager-based, flat and rough terrain)
-
-### Multi-Agent Tasks
-
-Multi-agent tasks involve coordination between multiple agents:
-- **Direct MARL**: Two ANYmal-C robots cooperatively carrying a bar
-- **Manager-Based MARL**: Spot robot with 4 leg agents for velocity tracking
-
-**Note:** MARL tasks are not fully fine-tuned and are still being worked on.
 
 ## Adding a New Task
 
@@ -178,8 +156,6 @@ Quadrrl-<TaskType>-<Terrain>-<Robot>-<Variant>-v0
 Examples:
 - `Quadrrl-Velocity-Flat-Anymal-C-v0`
 - `Quadrrl-Velocity-Rough-Unitree-Go2-v0`
-- `Quadrrl-MARL-Direct-Anymal-C-v0`
-- `Quadrrl-Navigation-Flat-Anymal-C-v0`
 
 ## Related Documentation
 

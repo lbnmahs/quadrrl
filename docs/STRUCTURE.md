@@ -29,7 +29,7 @@ quadrrl/
 **Robots** (`robots/`): `anymal.py`, `spot.py`, `unitree.py`
 
 **Tasks** (`tasks/`):
-- **Direct** (`tasks/direct/`): `anymal_c/`, `anymal_c_marl/`
+- **Direct** (`tasks/direct/`): `anymal_c/`
 - **Manager-Based** (`tasks/manager_based/`):
   - `locomotion/legged/` - Legged velocity tracking (Isaac Lab-style base)
     - `velocity_env_cfg.py` - Base config for **quadruped (legged)** robots
@@ -39,7 +39,6 @@ quadrrl/
     - `velocity_env_cfg.py` - Base config for **wheeled-legged** robots
     - `mdp/` - Commands, events, observations, rewards extensions
     - `config/` - Wheeled configs (unitree_go2w, unitree_b2w, zsibot_zsl1w, deeprobotics_m20)
-  - `navigation/` - Navigation tasks
 
 Each task contains: environment (`*_env.py`), config (`*_env_cfg.py`), and agent configs (`agents/`)
 

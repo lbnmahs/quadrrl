@@ -2,6 +2,8 @@
 # Table I multi-seed training grid (8 conditions × seeds 42, 0, 1 = 24 runs).
 # Every condition uses --max_iterations=1500.
 #
+# For five seeds with evaluation, tables and figures, use benchmarks/velocity/.
+#
 # Do NOT mix older campaign logs into analysis — only use runs tagged
 # *_seed{N} from this campaign (or filter by timestamp after these configs).
 #
@@ -20,12 +22,10 @@ SEEDS=(42 0 1)
 MAX_ITERATIONS=1500
 
 CONDITIONS=(
-  "Quadrrl-Velocity-Flat-ANYmal-C-Direct-v0"
-  "Quadrrl-Velocity-Rough-ANYmal-C-Direct-v0"
-  "Quadrrl-Velocity-Flat-ANYmal-C-v0"
-  "Quadrrl-Velocity-Rough-ANYmal-C-v0"
-  "Quadrrl-Velocity-Flat-ANYmal-D-v0"
-  "Quadrrl-Velocity-Rough-ANYmal-D-v0"
+  "Quadrrl-Velocity-Flat-Anymal-C-Direct-v0"
+  "Quadrrl-Velocity-Rough-Anymal-C-Direct-v0"
+  "Quadrrl-Velocity-Flat-Anymal-D-v0"
+  "Quadrrl-Velocity-Rough-Anymal-D-v0"
   "Quadrrl-Velocity-Flat-Unitree-Go2-v0"
   "Quadrrl-Velocity-Rough-Unitree-Go2-v0"
   "Quadrrl-Velocity-Flat-Unitree-B2-v0"

@@ -27,7 +27,7 @@ The table below shows a list of all the supported quadruped robots:
 | **Legged-Wheeled** | [Unitree Go2W](https://www.unitree.com/go2-w) | `Quadrrl-Velocity-Rough-Unitree-Go2W-v0` | <img src="./docs/images/unitree_go2w.png" alt="unitree_go2w" width="75"> |
 |            | [Unitree B2W](https://www.unitree.com/b2-w) | `Quadrrl-Velocity-Rough-Unitree-B2W-v0` | <img src="./docs/images/unitree_b2w.png" alt="unitree_b2w" width="75"> |
 |            | [Deeprobotics M20](https://www.deeprobotics.cn/robot/index/lynx.html) | `Quadrrl-Velocity-Rough-Deeprobotics-M20-v0` | <img src="./docs/images/deeprobotics_m20.png" alt="deeprobotics_m20" width="75"> |
-|            | [Zsibot ZSL1W](https://www.zsibot.com/zsl1) | `Quadrrl-Velocity-Rough-ZSIBot-ZSL1W-v0` | <img src="./docs/images/zsibot_zsl1w.png" alt="zsibot_zsl1w" width="75"> |
+|            | [Zsibot ZSL1W](https://www.zsibot.com/zsl1) | `Quadrrl-Velocity-Rough-Zsibot-ZSL1W-v0` | <img src="./docs/images/zsibot_zsl1w.png" alt="zsibot_zsl1w" width="75"> |
 
 ## 📋 Prerequisites
 
@@ -66,12 +66,24 @@ python scripts/reinforcement_learning/rsl_rl/train.py \
 
 See [Installation Guide](docs/INSTALLATION.md) and [Getting Started Guide](docs/GETTING_STARTED.md) for details.
 
+## 🔬 Train and evaluate the velocity benchmark
+
+[`benchmarks/velocity/`](benchmarks/velocity/README.md) trains the ANYmal-C, ANYmal-D, Go2 and B2 policies and evaluates them on a fixed set of commands, with errors in m/s and rad/s. It also includes the B2 torque-penalty experiment and reference results.
+
+```bash
+# train and evaluate one policy
+python benchmarks/velocity/run_benchmark.py all --conditions go2_flat --seeds 42
+
+# all conditions and seeds
+python benchmarks/velocity/run_benchmark.py all
+```
+
 ## 🔧 RL Frameworks
 
 - **RSL-RL** - Default framework with PPO support
 - **RL Games** - NVIDIA's RL framework
 - **SKRL** - Scikit-learn compatible RL library
-- **HARL** - Multi-agent RL framework (customized for Isaac Lab)
+- **HARL** - Multi-agent RL framework (experimental; no multi-agent task is registered yet)
 
 ## 🤝 Contributing
 
