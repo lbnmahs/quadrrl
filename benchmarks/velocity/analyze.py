@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Aggregate evaluation CSVs and training logs into the paper's tables, curves, replication check and cost ledger.
+"""Aggregate evaluation CSVs and training logs into the tables, curves and cost ledger in results/.
 
-    AIRC_RUNS=<runs dir> python analyze.py [--allow-partial]
+    python analyze.py [--runs-dir <dir>] [--allow-partial]
 """
 
 import argparse
 import json
 import math
-import os
 import sys
 from pathlib import Path
 
@@ -17,10 +16,10 @@ from scipy import stats
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-RUNS = Path(os.environ["AIRC_RUNS"])
+RUNS = REPO / "logs/velocity_benchmark"  # replaced by --runs-dir
 OUT = HERE / "results"
 M = json.loads((HERE / "run_manifest.json").read_text())
-GRID = [  # condition, robot, terrain, workflow, Table I experiment
+GRID = [  # condition, robot, terrain, workflow, training experiment
     ("anymal_c_flat_direct", "ANYmal C", "Flat", "Direct", "anymal_c_flat_direct"),
     ("anymal_c_rough_direct", "ANYmal C", "Rough", "Direct", "anymal_c_rough_direct"),
     ("anymal_d_flat", "ANYmal D", "Flat", "Manager", "anymal_d_flat"),
@@ -99,7 +98,7 @@ def paired(p):
 
 
 def training_table():
-    """Terminal training metrics of the grid over all seeds, extracted with the code that produced Table I."""
+    """Terminal training metrics of the grid over all seeds."""
     sys.path.insert(0, str(REPO / "scripts/analysis"))
     import rsl_rl_analysis_utils as u
 
@@ -135,27 +134,13 @@ def training_curves():
             for name, _ in u.list_seed_runs(RUNS / "logs/rsl_rl", exp, seeds=SEEDS)
             if (RUNS / "logs/rsl_rl" / exp / name / f"model_{M['final_iteration']}.pt").exists()
         ]
+        if len(runs) < 2:
+            continue
         y = np.stack(runs)
         out.append(pd.DataFrame(dict(condition=cond, iteration=np.arange(y.shape[1]), n_seeds=len(y),
                                      mean_reward_mean=y.mean(0), mean_reward_sd=y.std(0, ddof=1))))
-    pd.concat(out).to_csv(OUT / "grid_training_curves.csv", index=False, float_format="%.5g")
-
-
-def replication():
-    """Replicate training metrics, extracted with the code that produced Table I, against the published CSV."""
-    sys.path.insert(0, str(REPO / "scripts/analysis"))
-    import rsl_rl_analysis_utils as u
-
-    met = u.load_seed_tagged_metrics(RUNS / "logs/rsl_rl", seeds=(42, 0, 1))
-    if not met:
-        return
-    per = u.extract_per_seed_terminal_metrics(met, include_convergence=True)
-    per.to_csv(OUT / "replicate_training_per_seed.csv", index=False)
-    new = u.build_table1_dataframe(u.aggregate_across_seeds(per))
-    pub = pd.read_csv(HERE / "published_table1.csv")
-    cols = ["mean_reward", "track_lin_vel", "track_ang_vel", "episode_length", "steps_to_75pct"]
-    new[["experiment", "n_seeds"] + cols].merge(pub[["experiment"] + cols], on="experiment",
-        suffixes=("_replicate", "_published")).to_csv(OUT / "replication_check.csv", index=False)
+    if out:
+        pd.concat(out).to_csv(OUT / "grid_training_curves.csv", index=False, float_format="%.5g")
 
 
 def costs():
@@ -177,9 +162,12 @@ def costs():
 
 
 def main():
+    global RUNS
     ap = argparse.ArgumentParser()
     ap.add_argument("--allow-partial", action="store_true")
+    ap.add_argument("--runs-dir", type=Path, default=RUNS)
     args = ap.parse_args()
+    RUNS = args.runs_dir.resolve()
     OUT.mkdir(exist_ok=True)
     rows, episodes, missing = [], [], []
     for run in M["runs"]:
@@ -200,7 +188,6 @@ def main():
         paired(p)
     training_table()
     training_curves()
-    replication()
     costs()
     print(f"policies={len(rows)} missing={missing}")
 

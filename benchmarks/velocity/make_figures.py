@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the three paper figures from the CSV files in results/. No training logs are needed.
+"""Draw the benchmark figures from the CSV files in results/. No training logs are needed.
 
     python make_figures.py [--out <dir>]
 """
@@ -41,7 +41,7 @@ plt.rcParams.update({
 
 
 def save(fig, out, name):
-    fig.savefig(out / f"{name}.pdf")
+    fig.savefig(out / f"{name}.pdf", metadata={"CreationDate": None})  # reproducible file
     fig.savefig(out / f"{name}.png", dpi=300)
 
 

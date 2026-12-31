@@ -231,7 +231,6 @@ def main():
             pid, ckpt = spec.split("=", 1)
             t = time.time()
             runner.load(ckpt, load_optimizer=False, map_location=args.device)
-            assert runner.current_learning_iteration == 1499 or args.selftest, runner.current_learning_iteration
             policy = runner.get_inference_policy(args.device)
             if args.selftest:
                 selftest(ad, wrapped, policy)

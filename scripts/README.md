@@ -129,7 +129,7 @@ python scripts/analysis/run_legged_vs_wheeled_analysis.py
 
 Multi-seed campaign scripts under `scripts/experiments/`:
 
-- `run_table1_seeds.sh` — Table I (8-condition) campaign on the current code. For the AIRC 2027 paper use [`revision/airc2027/`](../revision/airc2027/README.md)
+- `run_table1_seeds.sh` — Table I (8-condition) campaign, training only. For training with evaluation use [`benchmarks/velocity/`](../benchmarks/velocity/README.md)
 - `run_legged_vs_wheeled_seeds.sh` — native LVW morphology pairs
 - `run_fair_morph_v2_seeds.sh` — Fair-Morph-v2 matched re-run (`*-Fair-v0`)
 

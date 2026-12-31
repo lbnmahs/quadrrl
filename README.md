@@ -66,15 +66,17 @@ python scripts/reinforcement_learning/rsl_rl/train.py \
 
 See [Installation Guide](docs/INSTALLATION.md) and [Getting Started Guide](docs/GETTING_STARTED.md) for details.
 
-## 🔬 Reproducing the AIRC 2027 paper
+## 🔬 Train and evaluate the velocity benchmark
 
-[`revision/airc2027/`](revision/airc2027/README.md) holds the protocol, training and evaluation code, per-seed and per-episode results, and the scripts that build the paper's tables and figures. The figures can be redrawn from the included CSV files without a GPU:
+[`benchmarks/velocity/`](benchmarks/velocity/README.md) trains the ANYmal-C, ANYmal-D, Go2 and B2 policies and evaluates them on a fixed set of commands, with errors in m/s and rad/s. It also includes the B2 torque-penalty experiment and reference results.
 
 ```bash
-python revision/airc2027/make_figures.py
-```
+# train and evaluate one policy
+python benchmarks/velocity/run_benchmark.py all --conditions go2_flat --seeds 42
 
-To retrain, follow the guide in that folder. It pins the exact training commit, because later commits changed observation clipping and added NaN guards.
+# all conditions and seeds
+python benchmarks/velocity/run_benchmark.py all
+```
 
 ## 🔧 RL Frameworks
 

@@ -2,8 +2,7 @@
 # Table I multi-seed training grid (8 conditions × seeds 42, 0, 1 = 24 runs).
 # Every condition uses --max_iterations=1500.
 #
-# To reproduce the AIRC 2027 paper (five seeds, evaluation and tables), follow
-# revision/airc2027/README.md instead: it pins the exact training commit.
+# For five seeds with evaluation, tables and figures, use benchmarks/velocity/.
 #
 # Do NOT mix older campaign logs into analysis — only use runs tagged
 # *_seed{N} from this campaign (or filter by timestamp after these configs).

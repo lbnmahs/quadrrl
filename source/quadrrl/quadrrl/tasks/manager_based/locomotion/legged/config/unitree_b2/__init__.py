@@ -51,7 +51,7 @@ gym.register(
     },
 )
 
-# AIRC 2027 revision: only the torque penalty differs from Quadrrl-Velocity-Flat-Unitree-B2-v0.
+# Only the torque penalty differs from Quadrrl-Velocity-Flat-Unitree-B2-v0.
 gym.register(
     id="Quadrrl-Velocity-Flat-Unitree-B2-EffortScaled-v0",
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
